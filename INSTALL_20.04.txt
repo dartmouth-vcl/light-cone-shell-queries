@@ -1,0 +1,49 @@
+#!/bin/bash
+
+# Native build instructions for MitsubaToFRenderer (Light-Cone Shell Queries).
+# Tested target: Ubuntu 20.04. See notes at the bottom for newer releases.
+# =======================================================================
+
+# 1. Dependencies
+#    Eigen is now installed straight from apt (libeigen3-dev provides
+#    /usr/include/eigen3); the old pinned Bitbucket tarball URL is dead.
+sudo apt-get update
+sudo apt-get install -y \
+  git g++ g++-multilib build-essential scons \
+  libeigen3-dev libxerces-c-dev libjpeg-dev libpng-dev \
+  libilmbase-dev libopenexr-dev openexr openexr-viewers \
+  libxxf86vm-dev libbz2-dev libfftw3-dev libboost-all-dev \
+  libglewmx-dev libglu1-mesa-dev
+
+# 2. Get the source
+git clone https://github.com/<your-org>/MitsubaToFRenderer.git
+cd MitsubaToFRenderer
+
+# 3. Configure the build.
+#    Mitsuba reads its compiler/library settings from a `config.py` at the repo
+#    root. `config.py` is gitignored, so copy one of the provided templates and
+#    edit it if your library paths differ.
+cp build/config-linux-gcc.py config.py
+
+# 4. Build (command-line `mitsuba` binary + all plugins, including bdpt_lcs)
+scons
+
+# 5. Put the binaries and plugins on your environment for this shell
+source setpath.sh
+#    (or, to install system-wide, follow the /etc/environment + ldconfig steps
+#     from INSTALL.txt and reboot.)
+
+# 6. Render. The output is an OpenEXR file.
+#    Example (self-contained Cornell-box-with-bunny scene shipped with the repo):
+#      mitsuba scenes/cbox_bunny/cbox_bunny.xml
+#    See USAGE.txt for ToF / CW-ToF camera settings and -D scene parameters,
+#    and INSTALLEXR2avi.txt to view/convert the .exr output.
+
+# -----------------------------------------------------------------------
+# Notes for newer Ubuntu (22.04+):
+#   * The legacy Qt4 GUI (mtsgui) and GLEW-MX (libglewmx) are no longer
+#     packaged. The command-line renderer does NOT need the GUI. If the GUI
+#     fails to build, build only the parts you need or disable the mtsgui
+#     target in SConstruct.
+#   * Python 2 is no longer required for the renderer itself.
+# -----------------------------------------------------------------------

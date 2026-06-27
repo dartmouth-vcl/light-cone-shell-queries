@@ -1,0 +1,84 @@
+# Documentation
+doc/apidocs/*
+doc/*.aux
+doc/*.log
+doc/*.out
+doc/*.toc
+doc/*.bbl
+doc/*.blg
+doc/main.pdf
+doc/plugins_generated.tex
+
+# Build-related
+.sconf_temp
+build/release
+build/debug
+debian
+.sconsign.dblite
+config.py
+config_debug.py
+build/config_custom_release.py
+build/config_custom_debug.py
+config.log
+*.pyc
+
+# Editor / tooling (machine-specific)
+compile_commands.json
+.ycm_extra_conf.py
+out.txt
+
+# MSVC++-related
+build/mitsuba-msvc2010.sdf
+build/mitsuba-msvc2010.suo
+build/mitsuba-msvc2010.vcxproj.user
+data/windows/mitsuba_res.res
+dist
+
+# Debugging history files
+\.gdb_history
+
+# Dependencies
+dependencies
+
+# OSX binaries and byproducts
+Mitsuba.app
+.DS_Store
+
+# Imported geometry and some default output types
+/meshes
+/textures
+mitsuba.*.log
+*.exr
+
+# Eclipse CDT project files
+.externalToolBuilders
+.settings
+.cproject
+.project
+
+# Project related output files
+*.mexa64
+*.exr
+*.avi
+*.m~
+*.jpg
+
+.cache/
+**/.cache/
+*.ply
+*.obj
+*.zip
+*.png
+*.mip
+
+# Windows "alternate data stream" artifacts
+*:Zone.Identifier
+
+# Project working-docs / scratch scripts excluded from the public release
+# (kept on disk in the working tree, but never tracked or archived)
+/scripts/
+doc/LCS_CRC_v1.1.pdf
+doc/bdpt_lcs_light_tree.md
+doc/evaluate_function.md
+doc/lightImage_analysis.md
+doc/bdpt_lightcuts_progressive/
